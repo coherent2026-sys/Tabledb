@@ -5,8 +5,8 @@ public/data/
 .DS_Store
 .playwright-mcp/
 
-# Source data contains personal contact details - never commit it
+# Only data/source.xlsx (read by the build) is committed
 *.xlsx
 *.xls
 *.csv
-data/
+!data/source.xlsx

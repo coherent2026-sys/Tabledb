@@ -5,7 +5,7 @@
   "description": "India Buyer Ecosystem Intelligence Platform - buyer database by Coherent Market Insights",
   "type": "module",
   "engines": {
-    "node": ">=18.18"
+    "node": ">=20"
   },
   "scripts": {
     "data": "node scripts/build-data.mjs",

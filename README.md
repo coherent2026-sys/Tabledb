@@ -10,21 +10,17 @@ A web view of the CMI **India Target Buyer Database** (150 entries) in Coherent 
 
 ## Run locally
 
-Requires Node.js 18 or newer.
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
 ```
 
-## Data file (not in git)
+## Update the data
 
-The source workbook contains personal contact details, so it is **not committed** to this repository
-(`*.xlsx` and `data/` are git-ignored). Before running or building:
-
-1. Create a `data/` folder in the project root.
-2. Copy the CMI workbook into it as `data/source.xlsx`. Keep the same sheet names and header layout.
-3. Run `npm run dev` or `npm run build`. Both re-read the Excel file automatically.
+1. Replace `data/source.xlsx` with the new workbook. Keep the same sheet names and header layout.
+2. Commit and push. The host rebuilds automatically, and `npm run build` re-reads the Excel file.
 
 ## Build and deploy
 
@@ -32,24 +28,25 @@ The source workbook contains personal contact details, so it is **not committed*
 npm run build      # outputs a static site to dist/
 ```
 
-Because the workbook is not in the repo, **build locally** (with `data/source.xlsx` in place) and upload the
-`dist/` folder. Connecting the repo to a host's automatic build won't work on its own: the build stops with
-"Workbook not found". `dist/` is a plain static site, so any static host works:
+`dist/` is a plain static site. Hosts that build from GitHub (Vercel, Netlify, Cloudflare Pages, etc.):
 
-| Host | Settings |
+| Setting | Value |
 |---|---|
-| **Netlify** | Drag and drop the `dist/` folder at app.netlify.com/drop, or `npx netlify deploy --prod --dir=dist` |
-| **Vercel** | `npx vercel deploy dist --prod` |
-| **Cloudflare Pages** | Upload `dist/` with "Direct Upload" |
-| **Any web server / IIS / Nginx / cPanel** | Upload the contents of `dist/` |
+| Framework | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node version | 20 or newer (`.nvmrc` pins 22) |
 
-> **Note:** The site has no login, so anyone with the URL can see the contact details (names, emails, phone numbers).
-> Search engines are told not to index it (`robots.txt` and a `noindex` meta tag), but that doesn't stop direct access.
+You can also upload `dist/` to any web server.
+
+> **Note:** This repository is public and includes `data/source.xlsx`, and the site has no login, so the
+> contact details (names, emails, phone numbers) can be seen by anyone with the repo or site URL.
+> Search engines are told not to index the site (`robots.txt` and a `noindex` meta tag).
 
 ## Project structure
 
 ```
-data/source.xlsx          Source workbook (git-ignored, add manually)
+data/source.xlsx          Source workbook
 scripts/build-data.mjs    Excel → public/data/buyers.json (runs on dev/build)
 src/                      React app (App, DataTable, DetailDrawer)
 public/                   Logo, favicon, robots.txt
