@@ -1,0 +1,12 @@
+node_modules/
+dist/
+public/data/
+*.log
+.DS_Store
+.playwright-mcp/
+
+# Source data contains personal contact details - never commit it
+*.xlsx
+*.xls
+*.csv
+data/
